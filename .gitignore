@@ -70,3 +70,22 @@ attribution-starter/*.md
 attribution-starter/*.py
 attribution-starter/ceiling.png
 attribution-starter/planning/
+!/.gitattributes
+
+# Keep local research inputs out of release packets.
+temp/
+tmp/
+.temp/
+.tmp/
+preview/
+*.tmp
+*raw*trace*
+*per*case*label*
+*join*key*
+*confirmation*log*
+*answer*key*
+*private*instruction*
+*private*log*
+*drive*link*
+*email*
+# Git ignores by name only. Scan contents before committing a packet.
