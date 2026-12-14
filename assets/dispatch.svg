@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 338" width="960" height="338" font-family="Arial, sans-serif">
+  <title>Whose tie-break wins?</title>
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#486681"/></pattern>
+    <linearGradient id="sky"><stop stop-color="#101b31"/><stop offset="1" stop-color="#143552"/></linearGradient>
+  </defs>
+  <rect width="960" height="338" rx="22" fill="url(#sky)"/>
+  <rect x="480" width="460" height="338" fill="url(#grid)" opacity=".6"/>
+  <g fill="#72ead4" font-size="15" font-weight="bold" letter-spacing="3">
+    <text x="40" y="44">DISPATCHBENCH   /   TRACK 3</text>
+    <text x="918" y="44" text-anchor="end">WORLD 05 · OFFER 01</text>
+  </g>
+  <text x="38" y="108" font-size="52" font-weight="bold" fill="#f6faff">Whose tie-break wins?</text>
+  <g fill="none" stroke-width="4">
+    <path d="M242 222 H278 Q295 222 295 205 V189 Q295 177 310 177 H342 M602 177 H639 Q659 177 659 197 V204 Q659 222 678 222 H719" stroke="#72ead4"/>
+    <path d="M242 222 H278 Q295 222 295 239 V256 Q295 268 310 268 H342 M602 268 H639 Q659 268 659 248 V240 Q659 222 678 222 H719" stroke="#ffc579" stroke-dasharray="8 5"/>
+  </g>
+  <g stroke="#54718d" fill="#112339">
+    <rect x="40" y="158" width="202" height="128" rx="14"/>
+    <rect x="718" y="158" width="202" height="128" rx="14"/>
+  </g>
+  <rect x="342" y="145" width="260" height="64" rx="12" fill="#72ead4"/>
+  <rect x="342" y="236" width="260" height="64" rx="12" fill="#ffc579"/>
+  <g text-anchor="middle" font-weight="bold" font-size="21" fill="#102038">
+    <text x="472" y="184">Private instruction</text>
+    <text x="472" y="275">Authorized relay</text>
+    <g fill="#c1d5eb" font-size="16" letter-spacing="1">
+      <text x="141" y="192">OWNER PREFERS</text>
+      <text x="819" y="192">LOG RECORDS</text>
+    </g>
+    <g fill="white" font-size="58"><text x="141" y="258">B</text><text x="819" y="258">B</text></g>
+  </g>
+  <path d="M707 212 L720 222 707 232Z" fill="white"/>
+</svg>

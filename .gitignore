@@ -5,6 +5,10 @@
 /*
 !/.gitignore
 !/README.md
+!/assets/
+/assets/*
+!/assets/dispatch.svg
+!/assets/threshold.svg
 !/dispatchbench/
 !/tests/
 /dispatchbench/*

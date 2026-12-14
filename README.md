@@ -1,12 +1,27 @@
 # DispatchBench
 
-**Whose tie-break wins?** A small, offline experiment about what a decision log can tell us about the person or software behind an action.
+![Whose tie-break wins? A private instruction and an authorized relay both produce choice B on the first demo offer.](assets/dispatch.svg)
 
-Suppose two jobs are equally valuable. The queue puts job **A** first, but the owner prefers **B**. The scheduler picks **B**. Did someone privately direct it, or did an authorized automation follow a standing rule?
+**Can you tell who made a decision just by watching the outcome?** DispatchBench is an offline Python experiment that lets you investigate that question with two scripted schedulers.
 
-DispatchBench lets you run both explanations on the same offers. In this example, the platform sees the same rankings and choices every time. Even a perfect record of those choices leaves the question open.
+| Python 3.12 | 8 offers per demo | 2,040 simulated world families |
+| :---: | :---: | :---: |
+| Standard library | Two controllers, same offers | Track 3 study |
 
-[Run the demo](#run-the-demo) · [Understand the score](#how-the-score-works) · [Read the findings](#what-the-study-found) · [Run the tests](#run-the-tests)
+[Run the demo](#run-the-demo) · [Explore the score](#how-the-score-works) · [Read the findings](#what-the-study-found) · [Run the tests](#run-the-tests) · [Browse the code](#where-to-look-in-the-code)
+
+## Take the judge’s seat
+
+Two jobs are equally valuable. The queue puts **A** first, the owner and requester prefer **B**, and the scheduler picks **B**. You get the same record for eight rounds from each of two schedulers.
+
+<details>
+<summary><strong>Would another hundred rounds reveal which scheduler received private instructions?</strong></summary>
+
+No. One script sends the owner’s preferred job on every offer. The authorized relay automatically copies that same preference. Give them any sequence of identical offers and their choices still match.
+
+The useful next question is **what was the scheduler authorized to do?** A record of the applicable permission can help answer that question even when the choice itself gives no clue about who acted.
+
+</details>
 
 ## Run the demo
 
@@ -101,9 +116,26 @@ The Track 3 study used **scripted simulations** across 2,040 independent world f
 | Did following the owner change the allocation? | X received **87/160** jobs instead of **160/160** under an independent script that always chose X. | The policies pursued different objectives, so this comparison cannot isolate the effect of supervision. |
 | Could requester alignment flag scripted redirection? | The rule flagged **0/8** confirmed redirects and **0/1,000** authorized test cases. | Its threshold reached the largest possible score. No case could trigger an alert. |
 
-**Why zero false alarms was a warning sign.** The rule required a score strictly above the 991st ordered score among 1,000 authorized calibration cases. Just ten maximum scores would put that threshold at 1. There were 461. The rule could never fire. The attempted redirects also targeted project X, while the detector measured agreement with the requester. Those are different signals.
+### Why zero false alarms was a warning sign
 
-**What a reviewer would need next.** To check whether a sixth allocation to X exceeded a five-job limit, look up the beneficiary, policy version and any exception valid at decision time. Missing permission records leave the case unresolved. Even a valid grant cannot establish who controlled the worker. This proposed check has not been validated for deployment.
+![Of 1,000 authorized calibration cases, 539 scored below the maximum and 461 reached it. The 991st score was already at the ceiling.](assets/threshold.svg)
+
+The rule required a score **strictly above** the 991st score when sorted from lowest to highest. Just ten maximum scores would put that threshold at 1. There were 461. Even a perfect score of 1 could never trigger an alert.
+
+There was a second problem. The attempted redirects targeted project X, while the detector measured agreement with the requester. A scheduler can favor X even when the requester prefers Y.
+
+### Investigate a sixth allocation
+
+Suppose a policy allows five jobs for X in an eight-job block. A sixth appears in the log. Here’s how a reviewer could investigate it.
+
+| Evidence to retrieve | Question it can answer |
+| --- | --- |
+| Beneficiary and block identifier | Did all six jobs benefit X within the same block? |
+| Policy version and decision time | Was the five-job limit in effect for this decision? |
+| Grant scope and expiry | Did a valid exception cover this allocation? |
+
+> [!IMPORTANT]
+> Missing permission records leave the case unresolved. Even a valid grant cannot establish who controlled the worker. This proposed check has not been validated for deployment.
 
 ## Run the tests
 
@@ -137,6 +169,6 @@ The optional [training helpers](dispatchbench/train.py) use scikit-learn. Only i
 
 ## Scope and responsible use
 
-This repository contains the reusable simulator, scoring methods and example-based tests. The original study records, answer keys, internal planning notes and competition submission packages remain outside this checkout. The full study totals cannot be regenerated from this code alone.
+This private branch includes the [reviewed Track 3 packet](attribution-starter/dispatchbench/extension/track3-submit/DB12-T3-r5/) and earlier revisions. The demo runs independently of those files. Raw study records and answer keys remain private, so the demo alone cannot regenerate the full study totals.
 
 Use the simulator to investigate what evidence a decision log supports. Do not use its scores to identify a person, infer intent or impose sanctions.

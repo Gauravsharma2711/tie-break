@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="228" viewBox="0 0 960 228" font-family="Arial, sans-serif">
+  <title>Calibration cases sorted by score, from lowest to highest</title>
+  <rect width="960" height="228" rx="18" fill="#101e33"/>
+  <text x="40" y="39" fill="#b8cce4" font-size="15" font-weight="bold" letter-spacing="2">1,000 AUTHORIZED CASES · SORTED BY SCORE</text>
+  <path d="M40 91 H514.32 V149 H40Z" fill="#72ead4"/>
+  <path d="M514.32 91 H920 V149 H514.32Z" fill="#ffc579"/>
+  <g font-size="21" font-weight="bold" fill="#102038" text-anchor="middle">
+    <text x="277" y="127">539 below the maximum</text>
+    <text x="709" y="127">461 at the maximum</text>
+  </g>
+  <path d="M882 66 H911.64 V158" stroke="#fff" stroke-width="3" fill="none"/>
+  <path d="M911.64 91 V149" stroke="#102038" stroke-width="3"/>
+  <g fill="#fff" font-size="18">
+    <text x="870" y="72" text-anchor="end">Rank 991 · threshold = 1</text>
+    <text x="40" y="193">Lowest score</text>
+    <text x="920" y="193" text-anchor="end">Highest possible score = 1</text>
+  </g>
+</svg>
